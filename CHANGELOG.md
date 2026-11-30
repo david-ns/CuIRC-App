@@ -1,5 +1,65 @@
 # Changelog
 
+## Beta 3 (2026-11, build 20)
+
+The protocol release. Every ratified IRCv3 specification is supported, and the whole IRC layer was audited.
+
+### IRCv3
+- All ratified IRCv3 specifications are now supported.
+- New capabilities: `echo-message`, `sts`, SASL 3.2.
+- New tags: `+reply`, `+typing`, `+channel-context`.
+- Batch types: `netsplit`, `netjoin`.
+
+### The IRC audit
+The whole IRC layer was audited point by point against RFC 1459, RFC 2812, Modern IRC and IRCv3, 1,060 points in all.
+- Sending Pace: lines are paced to each server's limits, so pastes and rejoins don't get you disconnected for flooding. Unsent messages can be stopped.
+- Faster rejoin, in your chat list's order, stopping at the server's channel limit.
+- Registration failures say what happened instead of retrying, and server errors and kills are shown.
+- CTCP `VERSION`, `PING`, `TIME` and `CLIENTINFO` are answered, and queries no longer open chats.
+- Each server's IRCd is detected, with channel modes described for 13 kinds of server.
+- Ban and invite exceptions, and how full the ban list is.
+
+### Chat
+- Replies: reply to a message, see what a reply answers, and jump to the original.
+- The server confirms your sent lines. Anything it doesn't is marked, with Try Again, Edit and Delete.
+- See who's typing, and choose whether others see you (Settings > Chat > Typing Indicators).
+- Spoilers: write them from the edit menu or with Cmd-Shift-P. Hidden text is covered in mist until you reveal it.
+- New Messages and Continue Reading take you back to what you haven't read.
+- Joins, leaves and nickname changes fold into one line. Netsplits read as netsplits.
+- Shared images and locations land in your draft as cards, and links preview as you write.
+- The title shows members, presence or when someone was last seen.
+- Channel names are links, invitations ask before you join, and `irc://` links open CuIRC.
+- Hardware keyboards: arrows, Tab and Esc drive the composer's helpers.
+
+### Universal Search
+- Find chats, people, channels, links and messages across all your servers, connected or not.
+- Narrow it to one kind, or filter by server, channel, person or sender.
+- Join channels and add people from the results. Long-press any result for its menu and a preview.
+- Recent searches, with a switch in Settings > Search.
+
+### iPhone Duo
+- Full support, folded and unfolded: the layout adapts to each pose, so it never gets in your way.
+- Chat windows on the inner screen, tiled beside the one you came from.
+
+### Windows
+- The same chat can be open in several windows on iPad and iPhone Duo. Double-tap a chat to open its window.
+
+### Servers
+- New servers start on TLS, port 6697.
+- SASL and connection failures say what went wrong.
+
+### Good to know
+- Return now sends from a hardware keyboard. Shift-Return starts a new line.
+- Sharing an image or a one-time location no longer sends by itself.
+
+### Fixes
+- A crash while messages arrived.
+- `/me` lines showing as "ACTION".
+- The channel list not loading on large networks.
+- Joining while offline now waits for the connection.
+- A notification tapped while the app was closed now keeps its chat open.
+- A crash opening a chat from Home on iPhone.
+
 ## Beta 2 rev 2 (2026-09, build 16)
 
 A re-release of Beta 2 with these fixes.

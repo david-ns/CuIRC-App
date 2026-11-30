@@ -44,8 +44,8 @@ body:
     id: build
     attributes:
       label: CuIRC build
-      description: Shown in Testflight, e.g. 1.0 (4).
-      placeholder: 1.0 (4)
+      description: Shown in TestFlight, e.g. 1.0 (20).
+      placeholder: 1.0 (20)
     validations:
       required: true
 
